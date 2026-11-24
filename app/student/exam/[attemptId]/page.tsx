@@ -641,7 +641,7 @@ function OnlineExamContent() {
     );
   }
 
-  // 3. LIVE PROCTORED EXAM INTERACTION VIEW (ALLEN CBT SPECIFICATION)
+  // 3. LIVE PROCTORED EXAM INTERACTION VIEW (CBT SPECIFICATION)
   const isTimeCritical = timeLeftSeconds < 5 * 60;
 
   return (

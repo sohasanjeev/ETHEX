@@ -71,7 +71,7 @@ export default function HomePage() {
   const [schoolFormSubmitted, setSchoolFormSubmitted] = useState(false);
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
-  // Quick 3-Field Registration State (Allen Tallentex Style)
+  // Quick 3-Field Registration State
   const [quickMobile, setQuickMobile] = useState('');
   const [quickName, setQuickName] = useState('');
   const [quickClass, setQuickClass] = useState('Class 10');
@@ -500,7 +500,7 @@ export default function HomePage() {
     },
     {
       q: 'How does the registration process work?',
-      a: 'Registration is extremely simple just like Allen Tallentex: enter your 10-digit mobile number, student name, and target class, then click Pay Now to complete registration via UPI QR, Card, or NetBanking. You receive instant admit card access.',
+      a: 'Registration is quick and seamless: enter your 10-digit mobile number, student full name, and select your target class, then complete the nominal registration fee via UPI QR, Debit/Credit Card, or NetBanking. Once confirmed, you receive immediate access to your official ETHEX Admit Card and student dashboard.',
     },
     {
       q: 'What are the rewards and scholarships?',
@@ -569,7 +569,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* 4 Allen Tallentex Benefit Badges (Why to Participate) */}
+          {/* 4 Key Benefit Badges (Why to Participate) */}
           <div className="space-y-4">
             <div className="text-center">
               <span className="text-xs font-black text-[#0066FF] bg-blue-50 px-4 py-1 rounded-full border border-blue-200 tracking-wider uppercase inline-block shadow-2xs">
@@ -943,7 +943,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2C. 4-STEP REGISTRATION PROCESS (EXACT ALLEN TALLENTEX REPLICA INFOGRAPHIC) */}
+      {/* 2C. 4-STEP REGISTRATION PROCESS INFOGRAPHIC */}
       <section className="py-14 sm:py-20 bg-gradient-to-b from-[#E6EDF5] via-[#EDF3FA] to-[#E3EAF3] border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -1274,7 +1274,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. COURSES WE OFFER AT EURO CAMPUS (ALLEN CLASSROOM & ONLINE COURSES) */}
+      {/* 5. COURSES WE OFFER AT EURO CAMPUS */}
       <section className="py-14 sm:py-20 bg-gradient-to-b from-[#E3EAF3] via-[#ECF2F8] to-[#E1E8F2] border-t border-slate-200/80" id="courses">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-3xl mx-auto space-y-2">
@@ -1919,7 +1919,7 @@ export default function HomePage() {
         </span>
       </button>
 
-      {/* MOBILE STICKY BOTTOM REGISTRATION BAR (ALLEN TALLENTEX MOBILE APP/WEB UX) */}
+      {/* MOBILE STICKY BOTTOM REGISTRATION BAR */}
       <div className="block md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#060D1E]/95 backdrop-blur-md border-t border-blue-900/60 p-3 shadow-2xl">
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <div>

@@ -73,7 +73,7 @@ export default function AdminDashboardPage() {
   const [selectedSampleClass, setSelectedSampleClass] = useState<string>('class8');
   const [uploadingSamplePaper, setUploadingSamplePaper] = useState<boolean>(false);
 
-  // Champions & Results State (Allen Tallentex Replica Controller)
+  // Champions & Results State
   const [champions, setChampions] = useState<ResultChampion[]>([]);
   const [resultsPamphletUrl, setResultPamphletUrl] = useState<string>('/posters/ethex_isro_tour_nov29.png');
   const [resultsHeadline, setResultHeadline] = useState<string>('ETHEX Champions — Previous Year Results & Hall of Fame');
@@ -1376,7 +1376,7 @@ export default function AdminDashboardPage() {
                       className="w-full max-w-xs text-xs font-semibold p-2.5 border border-slate-300 rounded-xl bg-white"
                     />
                     <span className="text-[10px] text-slate-400 mt-1 block">
-                      Amount charged during 3-step Allen-style registration.
+                      Amount charged during 3-step ETHEX registration.
                     </span>
                   </div>
                 </div>
@@ -1406,7 +1406,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="relative rounded-lg overflow-hidden bg-slate-900 border border-slate-200 h-32 flex items-center justify-center">
                         <img
-                          src={settings.hero_banner_desktop_url || '/branding/ethex_tallentex_landscape_hero.png'}
+                          src={settings.hero_banner_desktop_url || '/branding/hero_landscape_banner.png'}
                           alt="Desktop Banner Preview"
                           className="w-full h-full object-cover"
                         />
@@ -1435,7 +1435,7 @@ export default function AdminDashboardPage() {
                         </div>
                         <input
                           type="text"
-                          value={settings.hero_banner_desktop_url || '/branding/ethex_tallentex_landscape_hero.png'}
+                          value={settings.hero_banner_desktop_url || '/branding/hero_landscape_banner.png'}
                           onChange={(e) =>
                             setSettings({ ...settings, hero_banner_desktop_url: e.target.value })
                           }
@@ -1455,7 +1455,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="relative rounded-lg overflow-hidden bg-slate-900 border border-slate-200 h-32 flex items-center justify-center">
                         <img
-                          src={settings.hero_banner_mobile_url || '/branding/ethex_tallentex_square_hero.png'}
+                          src={settings.hero_banner_mobile_url || '/branding/hero_mobile_banner.png'}
                           alt="Mobile Banner Preview"
                           className="w-full h-full object-contain"
                         />
@@ -1484,7 +1484,7 @@ export default function AdminDashboardPage() {
                         </div>
                         <input
                           type="text"
-                          value={settings.hero_banner_mobile_url || '/branding/ethex_tallentex_square_hero.png'}
+                          value={settings.hero_banner_mobile_url || '/branding/hero_mobile_banner.png'}
                           onChange={(e) =>
                             setSettings({ ...settings, hero_banner_mobile_url: e.target.value })
                           }
@@ -1743,7 +1743,7 @@ export default function AdminDashboardPage() {
             </div>
           )}
 
-          {/* TAB: RESULTS & CHAMPIONS WALL (ALLEN TALLENTEX REPLICA) */}
+          {/* TAB: RESULTS & CHAMPIONS WALL */}
           {activeTab === 'results' && (
             <div className="space-y-6">
               {/* Results Headline Settings Card */}
@@ -2981,7 +2981,7 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* CHAMPION ADD / EDIT MODAL (ALLEN TALLENTEX REPLICA) */}
+      {/* CHAMPION ADD / EDIT MODAL */}
       {showChampionModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative overflow-hidden flex flex-col max-h-[92vh]">
@@ -2994,7 +2994,7 @@ export default function AdminDashboardPage() {
                   <h3 className="text-base sm:text-lg font-black text-slate-900">
                     {editingChampionId ? 'Edit Champion Topper' : 'Add New Champion to Hall of Fame'}
                   </h3>
-                  <span className="text-[10px] text-slate-500 font-semibold">Allen Tallentex Results Customizer</span>
+                  <span className="text-[10px] text-slate-500 font-semibold">ETHEX Results & Hall of Fame Customizer</span>
                 </div>
               </div>
               <button
