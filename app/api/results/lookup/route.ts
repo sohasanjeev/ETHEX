@@ -1,21 +1,76 @@
-import { NextResponse } from 'next/server';
-import { dataService } from '@/lib/services/dataService';
+import { NextRequest, NextResponse } from 'next/server';
+import { lookupStudentByMobile, getStudentByRollNumber } from '@/lib/services/scholarshipResultsService';
 
-export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const query = searchParams.get('query') || '';
-
-  if (!query) {
-    return NextResponse.json({ error: 'Query parameter is required' }, { status: 400 });
-  }
-
+export async function POST(req: NextRequest) {
   try {
-    const result = await dataService.lookupResult(query);
-    if (!result) {
-      return NextResponse.json({ error: 'No published result found for the query' }, { status: 404 });
+    const body = await req.json();
+    const { mobile, rollNumber } = body;
+
+    if (rollNumber) {
+      const student = getStudentByRollNumber(rollNumber);
+      if (!student) {
+        return NextResponse.json(
+          { success: false, message: 'No examination record found for this roll number.' },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ success: true, count: 1, students: [student] });
     }
-    return NextResponse.json({ success: true, result });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+
+    if (!mobile) {
+      return NextResponse.json(
+        { success: false, message: 'Please provide a 10-digit registered mobile number.' },
+        { status: 400 }
+      );
+    }
+
+    const students = lookupStudentByMobile(mobile);
+
+    if (!students || students.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'No examination record found for this mobile number. Please check the 10-digit registered contact number or contact EURO Campus Helpdesk at 9112223354.',
+        },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      count: students.length,
+      students: students,
+    });
+  } catch (error) {
+    console.error('Results lookup error:', error);
+    return NextResponse.json(
+      { success: false, message: 'Internal server error while retrieving results.' },
+      { status: 500 }
+    );
   }
+}
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const mobile = searchParams.get('mobile') || searchParams.get('query') || '';
+  const roll = searchParams.get('roll') || searchParams.get('rollNumber') || '';
+
+  if (roll) {
+    const student = getStudentByRollNumber(roll);
+    if (!student) {
+      return NextResponse.json({ success: false, message: 'No result found for this roll number.' }, { status: 404 });
+    }
+    return NextResponse.json({ success: true, count: 1, students: [student], result: student });
+  }
+
+  if (!mobile) {
+    return NextResponse.json({ success: false, message: 'Mobile number is required' }, { status: 400 });
+  }
+
+  const students = lookupStudentByMobile(mobile);
+  if (!students || students.length === 0) {
+    return NextResponse.json({ success: false, message: 'No result found for this mobile number.' }, { status: 404 });
+  }
+
+  return NextResponse.json({ success: true, count: students.length, students, result: students[0] });
 }

@@ -296,8 +296,8 @@ export const Navbar: React.FC<NavbarProps> = ({ examYear = '2026' }) => {
             >
               <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>Result & Scholarship</span>
-              <span className="px-1.5 py-0.2 text-[9px] font-black bg-[#EAB308] text-slate-900 rounded-full uppercase tracking-tight">
-                OTP
+              <span className="px-1.5 py-0.2 text-[9px] font-black bg-emerald-500 text-white rounded-full uppercase tracking-tight">
+                LIVE
               </span>
             </Link>
           </nav>
@@ -415,8 +415,8 @@ export const Navbar: React.FC<NavbarProps> = ({ examYear = '2026' }) => {
                 <Award className="w-3.5 h-3.5 text-amber-500" />
                 <span>Result & Scholarship</span>
               </div>
-              <span className="px-2 py-0.5 text-[9px] font-black bg-[#EAB308] text-slate-900 rounded-full">
-                OTP
+              <span className="px-2 py-0.5 text-[9px] font-black bg-emerald-500 text-white rounded-full">
+                LIVE
               </span>
             </div>
           </Link>

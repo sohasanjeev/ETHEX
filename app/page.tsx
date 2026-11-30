@@ -621,6 +621,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2B. LIVE SCHOLARSHIP EXAMINATION RESULTS BANNER */}
+      <section className="py-10 bg-white border-b border-slate-200" id="scholarship-results">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-[#0B1A30] via-[#1E1B4B] to-[#0A192F] rounded-3xl p-6 sm:p-10 text-white shadow-2xl border border-indigo-500/30 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-black uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>EXAMINATION RESULTS DECLARED</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Scholarship Examination Results
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                Candidates across Classes 7 to 12 can now view their individual 3-page Visual Diagnostic Report and verified scholarship award by entering their registered mobile number.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <Link
+                href="/scholarship-result"
+                className="px-6 py-4 bg-[#0066FF] hover:bg-blue-600 text-white font-black text-sm rounded-2xl shadow-xl hover:shadow-2xl transition-all inline-flex items-center gap-2.5 active:scale-95"
+              >
+                <Award className="w-5 h-5 text-amber-300" />
+                <span>Check Your Result Now</span>
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 3. ONLINE REGISTRATIONS ONLY: REGISTER FOR ETHEX (3-FIELD QUICK PORTAL + LIVE COUNTDOWN) */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-[#DFE7F1] via-[#E8EEF6] to-[#E1E8F2] border-b border-slate-200/80" id="register">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
