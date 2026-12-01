@@ -5,6 +5,7 @@ export interface SubjectResult {
   name: string;
   marks: number;
   maxMarks: number;
+  totalQuestions?: number;
   correct: number;
   incorrect: number;
   unclassified?: number;
@@ -28,7 +29,9 @@ export interface StudentScholarshipResult {
   total_incorrect: number;
   total_unclassified: number;
   recorded_scholarship: string;
+  scholarship_subtext?: string;
   scholarship_percentage: number;
+  is_stage_2?: boolean;
   subjects: SubjectResult[];
   parent_summary: string;
   exam_name: string;
@@ -68,7 +71,12 @@ export function lookupStudentByMobile(mobile: string): StudentScholarshipResult[
 
 export function getStudentByRollNumber(rollNumber: string): StudentScholarshipResult | null {
   if (!rollNumber) return null;
-  const clean = String(rollNumber).trim();
+  const clean = String(rollNumber).replace(/\s+/g, ' ').trim();
+  const upper = clean.toUpperCase();
   const all = getScholarshipResults();
-  return all.find((s) => s.roll_number === clean) || null;
+  return (
+    all.find((s) => s.roll_number === clean) ||
+    all.find((s) => String(s.roll_number).replace(/\s+/g, ' ').trim().toUpperCase() === upper) ||
+    null
+  );
 }
