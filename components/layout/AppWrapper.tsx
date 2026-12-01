@@ -28,6 +28,12 @@ export const AppWrapper: React.FC<AppWrapperProps> = ({ children }) => {
 
   const isExamRoom = pathname.startsWith('/student/exam/');
   const isAdminRoute = pathname.startsWith('/admin') && pathname !== '/admin/login';
+  const isReport = pathname.startsWith('/results/report');
+
+  // Dedicated clean report view: no navbar, announcement bar, or footer (so downloaded PDF is 100% clean)
+  if (isReport) {
+    return <main className="min-h-screen bg-slate-100">{children}</main>;
+  }
 
   // In full-screen exam mode, strip headers and footers to ensure security & focus
   if (isExamRoom) {

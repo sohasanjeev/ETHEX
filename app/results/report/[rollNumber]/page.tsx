@@ -148,9 +148,59 @@ export default function StudentReportPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#E5E9F0] py-6 sm:py-10 px-2 sm:px-4 print:p-0 print:bg-white font-sans text-slate-900">
+    <div className="min-h-screen bg-[#E5E9F0] py-6 sm:py-10 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900 print-page-container">
+      {/* Global strict print styles for exact 3 A4 pages */}
+      <style jsx global>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+          }
+          html, body {
+            background: #ffffff !important;
+            color: #0F172A !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          /* Strip all outer header, nav, footer, announcement bars */
+          header, nav, footer, .announcement-bar, [data-announcement-bar], .print-hidden {
+            display: none !important;
+          }
+          .print-page-container {
+            background: #ffffff !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+          }
+          .report-page-card {
+            page-break-after: always !important;
+            break-after: page !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            margin: 0 !important;
+            padding: 2mm 0 6mm 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            min-height: 275mm !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+          }
+          .report-page-card:last-child {
+            page-break-after: auto !important;
+            break-after: auto !important;
+          }
+        }
+      `}</style>
+
       {/* Top Floating Action Bar (Hidden when printing) */}
-      <div className="max-w-[850px] mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-md border border-slate-200 print:hidden">
+      <div className="max-w-[850px] mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-md border border-slate-200 print:hidden print-hidden">
         <div className="flex items-center gap-2">
           <button
             onClick={() => router.push('/scholarship-result')}
@@ -186,111 +236,112 @@ export default function StudentReportPage() {
       {/* ======================================================== */}
       {/* PAGE 1: 01 / YOUR RESULT AT A GLANCE */}
       {/* ======================================================== */}
-      <div className="max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200 print:border-none print:shadow-none print:rounded-none print:p-8 print:m-0 print:max-w-none print:page-break-after-always">
-        <ReportHeader pageNumber="01" pageTitle="YOUR RESULT AT A GLANCE" />
+      <div className="report-page-card max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200">
+        <div>
+          <ReportHeader pageNumber="01" pageTitle="YOUR RESULT AT A GLANCE" />
 
-        {/* Candidate Badge & Name */}
-        <div className="space-y-1 mb-6">
-          <div className="text-[11px] font-black tracking-wider text-indigo-700 uppercase">
-            {student.batch_group} | {student.admission_bracket}
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#0B1A30] tracking-tight uppercase">
-            {student.student_name}
-          </h1>
-          <div className="text-xs text-slate-500 font-medium">
-            Roll No. {student.roll_number} |{' '}
-            {student.rank === 1
-              ? `Highest recorded score in the ${student.batch_group} group`
-              : `Rank ${student.rank || 'Merit'} in ${student.batch_group}`}
-          </div>
-        </div>
-
-        {/* 3 KPI Score Tiles */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          {/* Tile 1: Total Score */}
-          <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">TOTAL SCORE</span>
-            <div className="text-3xl font-black text-[#0B1A30]">
-              {student.total_score} / {student.max_marks}
+          {/* Candidate Badge & Name */}
+          <div className="space-y-1 mb-6">
+            <div className="text-[11px] font-black tracking-wider text-indigo-700 uppercase">
+              {student.batch_group} | {student.admission_bracket}
             </div>
-            <div className="text-xs font-bold text-slate-500">
-              {student.score_percentage}% of maximum marks
+            <h1 className="text-3xl sm:text-4xl font-black text-[#0B1A30] tracking-tight uppercase">
+              {student.student_name}
+            </h1>
+            <div className="text-xs text-slate-500 font-medium">
+              Roll No. {student.roll_number} |{' '}
+              {student.rank === 1
+                ? `Highest recorded score in the ${student.batch_group} group`
+                : `Rank ${student.rank || 'Merit'} in ${student.batch_group}`}
             </div>
           </div>
 
-          {/* Tile 2: Answer Accuracy */}
-          <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">ANSWER ACCURACY</span>
-            <div className="text-3xl font-black text-[#0B1A30]">
-              {student.answer_accuracy}%
+          {/* 3 KPI Score Tiles */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            {/* Tile 1: Total Score */}
+            <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">TOTAL SCORE</span>
+              <div className="text-3xl font-black text-[#0B1A30]">
+                {student.total_score} / {student.max_marks}
+              </div>
+              <div className="text-xs font-bold text-slate-500">
+                {student.score_percentage}% of maximum marks
+              </div>
             </div>
-            <div className="text-xs font-bold text-slate-500">
-              {student.total_correct} correct out of {student.total_correct + student.total_incorrect} attempted
+
+            {/* Tile 2: Answer Accuracy */}
+            <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">ANSWER ACCURACY</span>
+              <div className="text-3xl font-black text-[#0B1A30]">
+                {student.answer_accuracy}%
+              </div>
+              <div className="text-xs font-bold text-slate-500">
+                {student.total_correct} correct out of {student.total_correct + student.total_incorrect} attempted
+              </div>
+            </div>
+
+            {/* Tile 3: Recorded Scholarship */}
+            <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">RECORDED SCHOLARSHIP</span>
+              <div className="text-3xl font-black text-[#4338CA]">
+                {student.recorded_scholarship}
+              </div>
+              <div className="text-xs font-bold text-slate-500">
+                Subject to programme verification
+              </div>
             </div>
           </div>
 
-          {/* Tile 3: Recorded Scholarship */}
-          <div className="bg-[#F0F2FA] rounded-2xl p-5 border border-indigo-100 space-y-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">RECORDED SCHOLARSHIP</span>
-            <div className="text-3xl font-black text-[#4338CA]">
-              {student.recorded_scholarship}
+          {/* Question Count Reconciliation */}
+          <div className="text-xs text-slate-500 font-medium mb-6">
+            {student.total_questions} questions | {student.total_correct} correct | {student.total_incorrect} recorded incorrect | {student.total_unclassified} unclassified
+          </div>
+
+          {/* Section 01: Subject Performance Profile */}
+          <div className="space-y-4 mb-6">
+            <div>
+              <h2 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
+                <span className="text-indigo-600">01</span>
+                <span>Subject performance profile</span>
+              </h2>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                Marks out of {student.subjects[0]?.maxMarks || 40} in each subject | Each section contains 10 questions
+              </p>
             </div>
-            <div className="text-xs font-bold text-slate-500">
-              Subject to programme verification
+
+            <div className="space-y-3.5 pt-1">
+              {student.subjects.map((sub, idx) => {
+                const isWarning = sub.accuracy < 70;
+                const barColor = isWarning ? 'bg-[#B45309]' : 'bg-[#4338CA]';
+
+                return (
+                  <div key={idx} className="flex items-center gap-4 text-xs">
+                    <div className="w-28 font-bold text-slate-800 truncate">{sub.name}</div>
+                    <div className="flex-1 bg-[#F0F2FA] rounded-full h-3.5 overflow-hidden flex">
+                      <div
+                        className={`${barColor} h-full rounded-full transition-all`}
+                        style={{ width: `${Math.min(100, Math.max(0, sub.accuracy))}%` }}
+                      ></div>
+                    </div>
+                    <div className="w-14 text-right font-black text-slate-900">
+                      {sub.marks}/{sub.maxMarks}
+                    </div>
+                    <div className="w-12 text-right font-medium text-slate-500">
+                      {sub.accuracy}%
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
 
-        {/* Question Count Reconciliation */}
-        <div className="text-xs text-slate-500 font-medium mb-8">
-          {student.total_questions} questions | {student.total_correct} correct | {student.total_incorrect} recorded incorrect | {student.total_unclassified} unclassified
-        </div>
-
-        {/* Section 01: Subject Performance Profile */}
-        <div className="space-y-4 mb-8">
-          <div>
-            <h2 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
-              <span className="text-indigo-600">01</span>
-              <span>Subject performance profile</span>
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Marks out of {student.subjects[0]?.maxMarks || 40} in each subject | Each section contains 10 questions
+          {/* Parent & Student Summary Dark Blue Box */}
+          <div className="bg-[#0A192F] text-white rounded-2xl p-5 shadow-sm space-y-1.5 mb-2">
+            <h3 className="font-bold text-sm text-white tracking-tight">Parent &amp; student summary</h3>
+            <p className="text-xs text-slate-300 leading-relaxed font-normal">
+              {student.parent_summary}
             </p>
           </div>
-
-          <div className="space-y-3.5 pt-2">
-            {student.subjects.map((sub, idx) => {
-              // Amber/orange if accuracy < 70%, Indigo if >= 70%
-              const isWarning = sub.accuracy < 70;
-              const barColor = isWarning ? 'bg-[#B45309]' : 'bg-[#4338CA]';
-
-              return (
-                <div key={idx} className="flex items-center gap-4 text-xs">
-                  <div className="w-28 font-bold text-slate-800 truncate">{sub.name}</div>
-                  <div className="flex-1 bg-[#F0F2FA] rounded-full h-3.5 overflow-hidden flex">
-                    <div
-                      className={`${barColor} h-full rounded-full transition-all`}
-                      style={{ width: `${Math.min(100, Math.max(0, sub.accuracy))}%` }}
-                    ></div>
-                  </div>
-                  <div className="w-14 text-right font-black text-slate-900">
-                    {sub.marks}/{sub.maxMarks}
-                  </div>
-                  <div className="w-12 text-right font-medium text-slate-500">
-                    {sub.accuracy}%
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Parent & Student Summary Dark Blue Box */}
-        <div className="bg-[#0A192F] text-white rounded-2xl p-6 shadow-sm space-y-2 mb-6">
-          <h3 className="font-bold text-base text-white tracking-tight">Parent &amp; student summary</h3>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-            {student.parent_summary}
-          </p>
         </div>
 
         <ReportFooter pageIndex="1" />
@@ -299,119 +350,120 @@ export default function StudentReportPage() {
       {/* ======================================================== */}
       {/* PAGE 2: 02 / SUBJECT & RESPONSE ANALYSIS */}
       {/* ======================================================== */}
-      <div className="max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200 print:border-none print:shadow-none print:rounded-none print:p-8 print:m-0 print:max-w-none print:page-break-after-always">
-        <ReportHeader pageNumber="02" pageTitle="SUBJECT & RESPONSE ANALYSIS" />
+      <div className="report-page-card max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200">
+        <div>
+          <ReportHeader pageNumber="02" pageTitle="SUBJECT & RESPONSE ANALYSIS" />
 
-        {/* Candidate Identifier Banner */}
-        <div className="text-xs font-black tracking-wider text-slate-700 uppercase mb-4">
-          {student.student_name} | ROLL NO. {student.roll_number}
-        </div>
+          {/* Candidate Identifier Banner */}
+          <div className="text-xs font-black tracking-wider text-slate-700 uppercase mb-3">
+            {student.student_name} | ROLL NO. {student.roll_number}
+          </div>
 
-        {/* Section Title */}
-        <div className="space-y-1 mb-6">
-          <h2 className="text-2xl font-black text-[#0B1A30]">Understand your performance</h2>
-          <p className="text-xs text-slate-500 font-medium">
-            Response counts reconcile: {student.total_correct} correct + {student.total_incorrect} recorded incorrect = {student.total_questions} questions.
-          </p>
-        </div>
-
-        {/* Detailed Matrix Table */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200 mb-2">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="bg-[#4338CA] text-white font-black">
-                <th className="py-3 px-4">Subject</th>
-                <th className="py-3 px-4 text-center">Marks</th>
-                <th className="py-3 px-4 text-center">Correct</th>
-                <th className="py-3 px-4 text-center">Incorrect</th>
-                <th className="py-3 px-4 text-center">Unclass.*</th>
-                <th className="py-3 px-4 text-center">Accuracy</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-              {student.subjects.map((sub, idx) => (
-                <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}>
-                  <td className="py-2.5 px-4 font-bold text-slate-900">{sub.name}</td>
-                  <td className="py-2.5 px-4 text-center font-bold text-slate-900">
-                    {sub.marks}/{sub.maxMarks}
-                  </td>
-                  <td className="py-2.5 px-4 text-center">{sub.correct}</td>
-                  <td className="py-2.5 px-4 text-center text-red-600 font-semibold">{sub.incorrect}</td>
-                  <td className="py-2.5 px-4 text-center text-slate-400">0</td>
-                  <td className="py-2.5 px-4 text-center font-bold text-indigo-700">{sub.accuracy}%</td>
-                </tr>
-              ))}
-              <tr className="bg-slate-100/80 font-black text-slate-900 border-t-2 border-slate-300">
-                <td className="py-3 px-4 uppercase tracking-wider">TOTAL</td>
-                <td className="py-3 px-4 text-center">
-                  {student.total_score}/{student.max_marks}
-                </td>
-                <td className="py-3 px-4 text-center">{student.total_correct}</td>
-                <td className="py-3 px-4 text-center text-red-600">{student.total_incorrect}</td>
-                <td className="py-3 px-4 text-center">0</td>
-                <td className="py-3 px-4 text-center text-indigo-800">{student.answer_accuracy}%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="text-[10px] text-slate-400 leading-normal mb-8">
-          *Unclassified = 10 - correct - recorded incorrect. Accuracy = correct / (correct + recorded incorrect). All sections reconcile to 10 responses; marks equal 4 x correct.
-        </p>
-
-        {/* Section 02: Error concentration: where to begin */}
-        <div className="space-y-4 mb-8">
-          <div>
-            <h3 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
-              <span className="text-indigo-600">02</span>
-              <span>Error concentration: where to begin</span>
-            </h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Recorded incorrect answers | Right-hand % = share of all {totalErrors} errors
+          {/* Section Title */}
+          <div className="space-y-1 mb-5">
+            <h2 className="text-2xl font-black text-[#0B1A30]">Understand your performance</h2>
+            <p className="text-xs text-slate-500 font-medium">
+              Response counts reconcile: {student.total_correct} correct + {student.total_incorrect} recorded incorrect = {student.total_questions} questions.
             </p>
           </div>
 
-          <div className="space-y-3 pt-2">
-            {sortedByErrors.map((sub, idx) => {
-              const errCount = sub.incorrect;
-              const errShare = totalErrors > 0 ? ((errCount / totalErrors) * 100).toFixed(1) : '0.0';
-              // Top error contributors shown in amber, others in purple
-              const isHighError = idx < 2 && errCount > 0;
-              const barColor = isHighError ? 'bg-[#B45309]' : 'bg-[#4338CA]';
-
-              return (
-                <div key={idx} className="flex items-center gap-4 text-xs">
-                  <div className="w-28 font-bold text-slate-800 truncate">{sub.name}</div>
-                  <div className="flex-1 bg-[#F0F2FA] rounded-full h-3.5 overflow-hidden flex">
-                    <div
-                      className={`${barColor} h-full rounded-full transition-all`}
-                      style={{ width: `${Math.min(100, Math.max(0, parseFloat(errShare)))}%` }}
-                    ></div>
-                  </div>
-                  <div className="w-20 text-right font-black text-slate-900">
-                    {errCount} error{errCount !== 1 ? 's' : ''}
-                  </div>
-                  <div className="w-12 text-right font-medium text-slate-500">
-                    {errShare}%
-                  </div>
-                </div>
-              );
-            })}
+          {/* Detailed Matrix Table */}
+          <div className="overflow-x-auto rounded-xl border border-slate-200 mb-2">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="bg-[#4338CA] text-white font-black">
+                  <th className="py-2.5 px-4">Subject</th>
+                  <th className="py-2.5 px-4 text-center">Marks</th>
+                  <th className="py-2.5 px-4 text-center">Correct</th>
+                  <th className="py-2.5 px-4 text-center">Incorrect</th>
+                  <th className="py-2.5 px-4 text-center">Unclass.*</th>
+                  <th className="py-2.5 px-4 text-center">Accuracy</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                {student.subjects.map((sub, idx) => (
+                  <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}>
+                    <td className="py-2 px-4 font-bold text-slate-900">{sub.name}</td>
+                    <td className="py-2 px-4 text-center font-bold text-slate-900">
+                      {sub.marks}/{sub.maxMarks}
+                    </td>
+                    <td className="py-2 px-4 text-center">{sub.correct}</td>
+                    <td className="py-2 px-4 text-center text-red-600 font-semibold">{sub.incorrect}</td>
+                    <td className="py-2 px-4 text-center text-slate-400">0</td>
+                    <td className="py-2 px-4 text-center font-bold text-indigo-700">{sub.accuracy}%</td>
+                  </tr>
+                ))}
+                <tr className="bg-slate-100/80 font-black text-slate-900 border-t-2 border-slate-300">
+                  <td className="py-2.5 px-4 uppercase tracking-wider">TOTAL</td>
+                  <td className="py-2.5 px-4 text-center">
+                    {student.total_score}/{student.max_marks}
+                  </td>
+                  <td className="py-2.5 px-4 text-center">{student.total_correct}</td>
+                  <td className="py-2.5 px-4 text-center text-red-600">{student.total_incorrect}</td>
+                  <td className="py-2.5 px-4 text-center">0</td>
+                  <td className="py-2.5 px-4 text-center text-indigo-800">{student.answer_accuracy}%</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
 
-        {/* First review priority callout */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed font-medium mb-6">
-          <strong className="text-slate-900 font-black">First review priority:</strong>{' '}
-          {topErrorSubjects.length >= 2 ? (
-            <>
-              {top2ErrorNames} account for <strong>{top2ErrorsSum} of {totalErrors} errors ({top2ErrorPercent}%)</strong>. The other {sortedByErrors.length - 2} sections account for {otherErrorsCount}. Review the answers before attributing errors to concepts, calculations, recall or reading.
-            </>
-          ) : (
-            <>
-              Concentrate on resolving the recorded incorrect responses systematically. Review the marked answers before attributing errors to concepts or calculations.
-            </>
-          )}
+          <p className="text-[10px] text-slate-400 leading-normal mb-6">
+            *Unclassified = 10 - correct - recorded incorrect. Accuracy = correct / (correct + recorded incorrect). All sections reconcile to 10 responses; marks equal 4 x correct.
+          </p>
+
+          {/* Section 02: Error concentration: where to begin */}
+          <div className="space-y-4 mb-6">
+            <div>
+              <h3 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
+                <span className="text-indigo-600">02</span>
+                <span>Error concentration: where to begin</span>
+              </h3>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                Recorded incorrect answers | Right-hand % = share of all {totalErrors} errors
+              </p>
+            </div>
+
+            <div className="space-y-2.5 pt-1">
+              {sortedByErrors.map((sub, idx) => {
+                const errCount = sub.incorrect;
+                const errShare = totalErrors > 0 ? ((errCount / totalErrors) * 100).toFixed(1) : '0.0';
+                const isHighError = idx < 2 && errCount > 0;
+                const barColor = isHighError ? 'bg-[#B45309]' : 'bg-[#4338CA]';
+
+                return (
+                  <div key={idx} className="flex items-center gap-4 text-xs">
+                    <div className="w-28 font-bold text-slate-800 truncate">{sub.name}</div>
+                    <div className="flex-1 bg-[#F0F2FA] rounded-full h-3.5 overflow-hidden flex">
+                      <div
+                        className={`${barColor} h-full rounded-full transition-all`}
+                        style={{ width: `${Math.min(100, Math.max(0, parseFloat(errShare)))}%` }}
+                      ></div>
+                    </div>
+                    <div className="w-20 text-right font-black text-slate-900">
+                      {errCount} error{errCount !== 1 ? 's' : ''}
+                    </div>
+                    <div className="w-12 text-right font-medium text-slate-500">
+                      {errShare}%
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* First review priority callout */}
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed font-medium mb-2">
+            <strong className="text-slate-900 font-black">First review priority:</strong>{' '}
+            {topErrorSubjects.length >= 2 ? (
+              <>
+                {top2ErrorNames} account for <strong>{top2ErrorsSum} of {totalErrors} errors ({top2ErrorPercent}%)</strong>. The other {sortedByErrors.length - 2} sections account for {otherErrorsCount}. Review the answers before attributing errors to concepts, calculations, recall or reading.
+              </>
+            ) : (
+              <>
+                Concentrate on resolving the recorded incorrect responses systematically. Review the marked answers before attributing errors to concepts or calculations.
+              </>
+            )}
+          </div>
         </div>
 
         <ReportFooter pageIndex="2" />
@@ -420,124 +472,126 @@ export default function StudentReportPage() {
       {/* ======================================================== */}
       {/* PAGE 3: 03 / PERSONAL LEARNING ROADMAP */}
       {/* ======================================================== */}
-      <div className="max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200 print:border-none print:shadow-none print:rounded-none print:p-8 print:m-0 print:max-w-none">
-        <ReportHeader pageNumber="03" pageTitle="PERSONAL LEARNING ROADMAP" />
+      <div className="report-page-card max-w-[850px] mx-auto bg-white p-6 sm:p-10 shadow-2xl rounded-2xl mb-8 border border-slate-200">
+        <div>
+          <ReportHeader pageNumber="03" pageTitle="PERSONAL LEARNING ROADMAP" />
 
-        {/* Candidate Identifier Banner */}
-        <div className="text-xs font-black tracking-wider text-slate-700 uppercase mb-4">
-          {student.student_name} | ROLL NO. {student.roll_number}
-        </div>
+          {/* Candidate Identifier Banner */}
+          <div className="text-xs font-black tracking-wider text-slate-700 uppercase mb-3">
+            {student.student_name} | ROLL NO. {student.roll_number}
+          </div>
 
-        {/* Section Title */}
-        <div className="space-y-1 mb-6">
-          <h2 className="text-2xl font-black text-[#0B1A30]">Turn insight into progress</h2>
-          <p className="text-xs text-slate-500 font-medium">
-            A focused review plan for the transition from {student.class_category || 'Class 10'} to the next academic stage.
+          {/* Section Title */}
+          <div className="space-y-1 mb-5">
+            <h2 className="text-2xl font-black text-[#0B1A30]">Turn insight into progress</h2>
+            <p className="text-xs text-slate-500 font-medium">
+              A focused review plan for the transition from {student.class_category || 'Class 10'} to the next academic stage.
+            </p>
+          </div>
+
+          {/* Chapter-Level Diagnosis Notice Box */}
+          <div className="bg-[#EEF2F6] border border-slate-200/80 rounded-2xl p-4 mb-6 space-y-1">
+            <div className="text-xs font-black text-[#0B1A30] uppercase tracking-wide">
+              Chapter-level diagnosis: awaiting question-wise evidence
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              The available result contains subject totals, without question IDs or student responses. Specific weak chapters cannot yet be identified. The actions below are review tasks, not a claim that any named chapter is weak.
+            </p>
+          </div>
+
+          {/* Section 03: Subject-wise Improvement Actions Table */}
+          <div className="space-y-4 mb-6">
+            <div>
+              <h3 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
+                <span className="text-indigo-600">03</span>
+                <span>Subject-wise improvement actions</span>
+              </h3>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="bg-[#4338CA] text-white font-black">
+                    <th className="py-2.5 px-4 w-44">Subject / evidence</th>
+                    <th className="py-2.5 px-4">Recommended review action</th>
+                    <th className="py-2.5 px-4 w-24 text-center">Priority</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                  {student.subjects.map((sub, idx) => {
+                    let priority = 'Maintain';
+                    let priorityClass = 'bg-slate-100 text-slate-700 border-slate-200';
+                    let action = 'Review the missed concept against text; practice maintenance questions.';
+
+                    if (sub.incorrect >= 4 || sub.accuracy < 60) {
+                      priority = 'First';
+                      priorityClass = 'bg-red-50 text-red-700 border-red-200 font-black';
+                      action = `Re-solve all ${sub.incorrect} missed questions. Check the concept, diagram, units and calculation steps thoroughly.`;
+                    } else if (sub.incorrect >= 2) {
+                      priority = 'Next';
+                      priorityClass = 'bg-blue-50 text-blue-700 border-blue-200 font-bold';
+                      action = `Write full solutions to all ${sub.incorrect} errors; distinguish a conceptual gap from a calculation slip.`;
+                    } else if (sub.incorrect === 1) {
+                      priority = 'Maintain';
+                      priorityClass = 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold';
+                      action = `Trace the single error to its source chapter. Practise five fresh questions on that concept.`;
+                    } else {
+                      priority = 'Maintain';
+                      priorityClass = 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold';
+                      action = `Perfect score. Continue regular timed problem solving to sustain speed and accuracy.`;
+                    }
+
+                    return (
+                      <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}>
+                        <td className="py-2.5 px-4 align-top">
+                          <div className="font-bold text-slate-900">{sub.name}</div>
+                          <div className="text-[10px] text-slate-500 font-normal">
+                            {sub.incorrect} recorded errors / 10
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-4 align-top leading-relaxed text-slate-700">
+                          {action}
+                        </td>
+                        <td className="py-2.5 px-4 align-top text-center">
+                          <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] border ${priorityClass}`}>
+                            {priority}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Reassessment Baseline Callout */}
+          <div className="text-xs text-slate-600 leading-relaxed mb-5 font-medium">
+            <strong>Reassessment baseline:</strong> {student.total_correct}/{student.total_questions} correct overall;{' '}
+            {student.subjects.slice(0, 2).map((s) => `${s.name} ${s.correct}/10`).join(' and ')}. Compare the next equivalent test against these baselines. Set a score target after the mentor reviews the actual errors.
+          </div>
+
+          {/* 14-day Review Cycle Box */}
+          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 mb-5 space-y-1.5">
+            <div className="text-xs font-black text-slate-900 uppercase tracking-wide">14-day review cycle</div>
+            <div className="text-xs text-slate-700 space-y-1 leading-relaxed">
+              <p>
+                <strong>Days 1–2:</strong> With a mentor, map each missed question to its chapter and tag the root cause.
+              </p>
+              <p>
+                <strong>Days 3–10:</strong> Give priority subjects first focus; complete short maintenance sets in other subjects.
+              </p>
+              <p>
+                <strong>Days 11–14:</strong> Take a comparable timed paper; compare subject accuracy and verify whether errors recur.
+              </p>
+            </div>
+          </div>
+
+          {/* Mentor Session Note */}
+          <p className="text-[10px] text-slate-500 leading-relaxed mb-2">
+            <strong>Bring to the mentor session:</strong> the exact paper/set, marked answer sheet or question-wise responses, and answer key. These enable a verified chapter-by-chapter diagnosis. ISRO selection follows merit across the complete cycle and final arrangements.
           </p>
         </div>
-
-        {/* Chapter-Level Diagnosis Notice Box */}
-        <div className="bg-[#EEF2F6] border border-slate-200/80 rounded-2xl p-5 mb-8 space-y-1">
-          <div className="text-xs font-black text-[#0B1A30] uppercase tracking-wide">
-            Chapter-level diagnosis: awaiting question-wise evidence
-          </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            The available result contains subject totals, without question IDs or student responses. Specific weak chapters cannot yet be identified. The actions below are review tasks, not a claim that any named chapter is weak.
-          </p>
-        </div>
-
-        {/* Section 03: Subject-wise Improvement Actions Table */}
-        <div className="space-y-4 mb-8">
-          <div>
-            <h3 className="text-lg font-black text-[#0B1A30] flex items-center gap-2">
-              <span className="text-indigo-600">03</span>
-              <span>Subject-wise improvement actions</span>
-            </h3>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="bg-[#4338CA] text-white font-black">
-                  <th className="py-3 px-4 w-44">Subject / evidence</th>
-                  <th className="py-3 px-4">Recommended review action</th>
-                  <th className="py-3 px-4 w-24 text-center">Priority</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-                {student.subjects.map((sub, idx) => {
-                  let priority = 'Maintain';
-                  let priorityClass = 'bg-slate-100 text-slate-700 border-slate-200';
-                  let action = 'Review the missed concept against text; practice maintenance questions.';
-
-                  if (sub.incorrect >= 4 || sub.accuracy < 60) {
-                    priority = 'First';
-                    priorityClass = 'bg-red-50 text-red-700 border-red-200 font-black';
-                    action = `Re-solve all ${sub.incorrect} missed questions. Check the concept, diagram, units and calculation steps thoroughly.`;
-                  } else if (sub.incorrect >= 2) {
-                    priority = 'Next';
-                    priorityClass = 'bg-blue-50 text-blue-700 border-blue-200 font-bold';
-                    action = `Write full solutions to all ${sub.incorrect} errors; distinguish a conceptual gap from a calculation slip.`;
-                  } else if (sub.incorrect === 1) {
-                    priority = 'Maintain';
-                    priorityClass = 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold';
-                    action = `Trace the single error to its source chapter. Practise five fresh questions on that concept.`;
-                  } else {
-                    priority = 'Maintain';
-                    priorityClass = 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold';
-                    action = `Perfect score. Continue regular timed problem solving to sustain speed and accuracy.`;
-                  }
-
-                  return (
-                    <tr key={idx} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'}>
-                      <td className="py-3 px-4 align-top">
-                        <div className="font-bold text-slate-900">{sub.name}</div>
-                        <div className="text-[10px] text-slate-500 font-normal">
-                          {sub.incorrect} recorded errors / 10
-                        </div>
-                      </td>
-                      <td className="py-3 px-4 align-top leading-relaxed text-slate-700">
-                        {action}
-                      </td>
-                      <td className="py-3 px-4 align-top text-center">
-                        <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] border ${priorityClass}`}>
-                          {priority}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Reassessment Baseline Callout */}
-        <div className="text-xs text-slate-600 leading-relaxed mb-6 font-medium">
-          <strong>Reassessment baseline:</strong> {student.total_correct}/{student.total_questions} correct overall;{' '}
-          {student.subjects.slice(0, 2).map((s) => `${s.name} ${s.correct}/10`).join(' and ')}. Compare the next equivalent test against these baselines. Set a score target after the mentor reviews the actual errors.
-        </div>
-
-        {/* 14-day Review Cycle Box */}
-        <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 mb-6 space-y-2">
-          <div className="text-xs font-black text-slate-900 uppercase tracking-wide">14-day review cycle</div>
-          <div className="text-xs text-slate-700 space-y-1 leading-relaxed">
-            <p>
-              <strong>Days 1–2:</strong> With a mentor, map each missed question to its chapter and tag the root cause.
-            </p>
-            <p>
-              <strong>Days 3–10:</strong> Give priority subjects first focus; complete short maintenance sets in other subjects.
-            </p>
-            <p>
-              <strong>Days 11–14:</strong> Take a comparable timed paper; compare subject accuracy and verify whether errors recur.
-            </p>
-          </div>
-        </div>
-
-        {/* Mentor Session Note */}
-        <p className="text-[10px] text-slate-500 leading-relaxed mb-6">
-          <strong>Bring to the mentor session:</strong> the exact paper/set, marked answer sheet or question-wise responses, and answer key. These enable a verified chapter-by-chapter diagnosis. ISRO selection follows merit across the complete cycle and final arrangements.
-        </p>
 
         <ReportFooter pageIndex="3" />
       </div>
