@@ -62,6 +62,16 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
+        {/* Website tracking */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
+!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
+var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
+}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
+Aisensy.init('SIG-C2Zt1Uwgdq');`,
+          }}
+        />
       </head>
       <body className="antialiased min-h-screen flex flex-col font-sans text-slate-900 bg-slate-50 overflow-x-hidden w-full max-w-full">
         <AppWrapper>{children}</AppWrapper>
