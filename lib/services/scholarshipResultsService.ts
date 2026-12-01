@@ -36,6 +36,7 @@ export interface StudentScholarshipResult {
   parent_summary: string;
   exam_name: string;
   academic_year: string;
+  campus?: string;
   counsellor: string;
   helpdesk: string;
   centre_address: string;

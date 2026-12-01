@@ -116,7 +116,7 @@ export default function StudentReportPage() {
         <div className="text-right">
           <div className="text-xl sm:text-2xl font-black text-[#0B1A30] tracking-tight">EURO JEE-NEET CAMPUS</div>
           <div className="text-[10px] sm:text-[11px] font-bold text-slate-600 tracking-wider uppercase">
-            PCMC | {student.exam_name || 'ETHEX 2026'} | ACADEMIC YEAR {student.academic_year || '2027-28'}
+            {student.campus || 'PCMC'} | {student.exam_name || 'ETHEX 2026'} | ACADEMIC YEAR {student.academic_year || '2027-28'}
           </div>
           <div className="text-[9px] font-bold text-indigo-600 tracking-widest uppercase mt-0.5">
             ETHEX VISUAL DIAGNOSTIC REPORT

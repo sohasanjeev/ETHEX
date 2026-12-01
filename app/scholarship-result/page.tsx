@@ -255,7 +255,7 @@ export default function ScholarshipResultPortalPage() {
           <div className="bg-white/80 backdrop-blur-md rounded-2xl p-4 border border-slate-200 text-center text-xs text-slate-600 space-y-1">
             <div>Need assistance or question paper review?</div>
             <div className="font-bold text-slate-900">
-              EURO Campus PCMC Centre • Helpdesk: <a href="tel:9112223354" className="text-indigo-600 hover:underline">9112223354</a> / <a href="tel:9112233995" className="text-indigo-600 hover:underline">9112233995</a>
+              EURO Campus PCMC &amp; Shikrapur Centres • Helpdesk: <a href="tel:9112223354" className="text-indigo-600 hover:underline">9112223354</a> / <a href="tel:9112233995" className="text-indigo-600 hover:underline">9112233995</a>
             </div>
           </div>
         </div>
