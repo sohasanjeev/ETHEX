@@ -28,7 +28,7 @@ export const AppWrapper: React.FC<AppWrapperProps> = ({ children }) => {
 
   const isExamRoom = pathname.startsWith('/student/exam/');
   const isAdminRoute = pathname.startsWith('/admin') && pathname !== '/admin/login';
-  const isReport = pathname.startsWith('/results/report');
+  const isReport = pathname.startsWith('/results/report') || pathname.startsWith('/results/certificate');
 
   // Customize AiSensy WhatsApp widget DP & uppercase title without touching tracking script
   useEffect(() => {

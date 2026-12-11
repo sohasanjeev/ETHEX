@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Download, Printer, ArrowLeft, Phone, AlertCircle } from 'lucide-react';
+import { Download, Printer, ArrowLeft, Phone, AlertCircle, Award } from 'lucide-react';
 import { StudentScholarshipResult } from '@/lib/services/scholarshipResultsService';
 
 function toTitleCaseName(name: string): string {
@@ -319,7 +319,16 @@ export default function StudentReportPage() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {campusCode === 'SHIKRAPUR' && (
+            <button
+              onClick={() => router.push(`/results/certificate/${encodeURIComponent(student.roll_number)}`)}
+              className="px-4 py-2 bg-[#0B1A30] hover:bg-slate-800 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Award className="w-4 h-4" />
+              <span>Download Certificate</span>
+            </button>
+          )}
           <button
             onClick={() => window.print()}
             className="px-4 py-2 bg-[#53418D] hover:bg-[#413272] text-white rounded-xl text-xs font-black shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
