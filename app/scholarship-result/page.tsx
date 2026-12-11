@@ -26,12 +26,14 @@ export default function ScholarshipResultPortalPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [matchedStudents, setMatchedStudents] = useState<StudentScholarshipResult[]>([]);
+  const [matchedCentre, setMatchedCentre] = useState<'PCMC' | 'SHIKRAPUR' | null>(null);
   const [openedRoll, setOpenedRoll] = useState<string | null>(null);
 
   const handleLookup = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setError(null);
     setMatchedStudents([]);
+    setMatchedCentre(null);
     setOpenedRoll(null);
 
     const cleanMobile = mobile.replace(/\D/g, '').trim();
@@ -51,9 +53,14 @@ export default function ScholarshipResultPortalPage() {
       const data = await res.json();
 
       if (data.success && data.students && data.students.length > 0) {
+        const centre: 'PCMC' | 'SHIKRAPUR' =
+          data.centre === 'SHIKRAPUR' || data.students[0]?.campus === 'SHIKRAPUR'
+            ? 'SHIKRAPUR'
+            : 'PCMC';
+        setMatchedCentre(centre);
         setMatchedStudents(data.students);
 
-        if (data.students.length === 1) {
+        if (centre === 'PCMC' && data.students.length === 1) {
           const single = data.students[0];
           setOpenedRoll(single.roll_number);
           // Open in a new tab
@@ -75,6 +82,10 @@ export default function ScholarshipResultPortalPage() {
   const openStudentTab = (roll: string) => {
     setOpenedRoll(roll);
     window.open(`/results/report/${encodeURIComponent(roll)}`, '_blank');
+  };
+
+  const openCertificateTab = (roll: string) => {
+    window.open(`/results/certificate/${encodeURIComponent(roll)}`, '_blank');
   };
 
   return (
@@ -174,8 +185,64 @@ export default function ScholarshipResultPortalPage() {
               </button>
             </form>
 
-            {/* Success Action Notification for single student */}
-            {openedRoll && matchedStudents.length === 1 && (
+            {/* Shikharpur Pune Centre: two separate download options (Result + Certificate) */}
+            {matchedCentre === 'SHIKRAPUR' && matchedStudents.length > 0 && (
+              <div className="space-y-4 pt-2 border-t border-slate-100 animate-in fade-in">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-black uppercase tracking-wide">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>Shikrapur Pune Centre • Stage 2</span>
+                  </span>
+                  <span className="text-[11px] text-slate-500 font-medium">
+                    {matchedStudents.length} {matchedStudents.length === 1 ? 'record' : 'records'} found
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3">
+                  {matchedStudents.map((st) => (
+                    <div
+                      key={st.roll_number}
+                      className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                    >
+                      <div className="space-y-1">
+                        <div className="text-base font-black text-[#0B1A30]">{st.student_name}</div>
+                        <div className="text-xs text-slate-600 font-medium">
+                          Seat / Roll No: <strong className="text-slate-800">{st.roll_number}</strong> • {st.admission_bracket}
+                        </div>
+                        <div className="text-xs font-bold text-indigo-700">
+                          Score: {st.total_score}/{st.max_marks} ({st.score_percentage.toFixed(2)}%)
+                          {st.rank ? ` • Rank: #${st.rank}` : ''}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => openStudentTab(st.roll_number)}
+                          className="w-full py-3 px-4 bg-[#0066FF] hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                          <FileText className="w-4 h-4" />
+                          <span>Download Your Result</span>
+                          <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openCertificateTab(st.roll_number)}
+                          className="w-full py-3 px-4 bg-[#0B1A30] hover:bg-slate-800 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                          <Award className="w-4 h-4" />
+                          <span>Download Your Certificate</span>
+                          <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Success Action Notification for single PCMC student */}
+            {matchedCentre !== 'SHIKRAPUR' && openedRoll && matchedStudents.length === 1 && (
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs space-y-2 animate-in fade-in">
                 <div className="flex items-center gap-2 font-bold text-emerald-900">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
@@ -196,8 +263,8 @@ export default function ScholarshipResultPortalPage() {
               </div>
             )}
 
-            {/* Multiple candidates found for same phone number */}
-            {matchedStudents.length > 1 && (
+            {/* Multiple candidates found for same PCMC phone number */}
+            {matchedCentre !== 'SHIKRAPUR' && matchedStudents.length > 1 && (
               <div className="space-y-3 pt-2 border-t border-slate-100 animate-in fade-in">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black text-slate-800 uppercase tracking-wide">
