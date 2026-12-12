@@ -96,12 +96,18 @@ export default function StudentReportPage() {
   const isStage2 = Boolean(student.is_stage_2);
   const reportDate = isStage2 ? '02 December 2026' : '29 November 2026';
   const campusCode = (student.campus || 'PCMC').toUpperCase();
+  const isShikrapur = campusCode === 'SHIKRAPUR';
+  const shikrapurSchoolName = isShikrapur
+    ? ((student as StudentScholarshipResult & { school_name?: string }).school_name || '').trim()
+    : '';
   const academicYearDisplay = student.academic_year === '2027-28' ? '2027-2028' : student.academic_year || '2027-2028';
   const stageTag = isStage2 ? 'STAGE 2' : 'STAGE 1';
 
   // Bracket display matching screenshot: "CLASS 10 MOVING TO CLASS 11 | CBSE"
   let eyebrowText = `${student.admission_bracket} | ${student.batch_group}`.toUpperCase();
-  if (student.admission_bracket === 'Class 10 CBSE (Stage-2)') {
+  if (isShikrapur) {
+    eyebrowText = student.admission_bracket.toUpperCase();
+  } else if (student.admission_bracket === 'Class 10 CBSE (Stage-2)') {
     eyebrowText = 'CLASS 10 MOVING TO CLASS 11 | CBSE';
   } else if (student.admission_bracket === 'Class 9 CBSE (Stage-2)') {
     eyebrowText = 'CLASS 9 MOVING TO CLASS 10 | CBSE';
@@ -365,7 +371,7 @@ export default function StudentReportPage() {
               Seat / Roll No. {student.roll_number} | Report date: {reportDate}
             </div>
             <div className="text-[11px] font-extrabold text-[#53418D] uppercase tracking-wide mt-0.5">
-              {student.batch_group}
+              {isShikrapur && shikrapurSchoolName ? shikrapurSchoolName : student.batch_group}
             </div>
           </div>
 
@@ -812,7 +818,7 @@ export default function StudentReportPage() {
                   Students and parents are warmly invited to <strong className="text-[#16233B]">EURO Campus {campusFriendly}</strong> for a detailed result review. Meet <strong className="text-[#16233B]">{counsellorHeading}, Counselling Head</strong>, to discuss the improvement plan, {nextStageProgramme} and applicable scholarship benefits.
                 </p>
                 <p>
-                  We thank <strong className="text-[#16233B]">{student.batch_group}</strong> for supporting participation. <strong className="text-[#16233B]">Scholarship:</strong>{' '}
+                  We thank <strong className="text-[#16233B]">{isShikrapur && shikrapurSchoolName ? shikrapurSchoolName : student.batch_group}</strong> for supporting participation. <strong className="text-[#16233B]">Scholarship:</strong>{' '}
                   {isStage2
                     ? 'To be confirmed during counselling; no verified percentage is supplied in this result tab.'
                     : `${student.recorded_scholarship} recorded scholarship tier as verified in the official master marksheet.`}
