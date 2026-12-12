@@ -211,7 +211,6 @@ export default function ScholarshipResultPortalPage() {
                         </div>
                         <div className="text-xs font-bold text-indigo-700">
                           Score: {st.total_score}/{st.max_marks} ({st.score_percentage.toFixed(2)}%)
-                          {st.rank ? ` • Rank: #${st.rank}` : ''}
                         </div>
                       </div>
 

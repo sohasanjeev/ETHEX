@@ -48,7 +48,8 @@ function formatSheetBracket(sheetName: string): {
   const classCategory = `${classNum}th`;
 
   let board = 'CBSE';
-  if (upper.includes('STATE')) board = 'State Board';
+  if (upper.includes('STATE MAR')) board = 'State Board (Marathi)';
+  else if (upper.includes('STATE')) board = 'State Board';
   else if (upper.includes('ICSE')) board = 'ICSE';
   else if (upper.includes('JEE')) board = 'JEE';
   else if (upper.includes('NEET')) board = 'NEET';
@@ -65,7 +66,180 @@ function formatSheetBracket(sheetName: string): {
   };
 }
 
-function extractSubjects(row: RawShikrapurRow): SubjectResult[] {
+function buildParentSummary(
+  subjects: SubjectResult[],
+  schoolName: string
+): string {
+  if (subjects.length === 0) {
+    return 'Bring the marked answer sheet to a mentor session at EURO Campus Shikrapur for a detailed subject-wise review.';
+  }
+
+  const withPct = subjects.map((s) => ({
+    ...s,
+    pct: s.maxMarks > 0 ? (s.marks / s.maxMarks) * 100 : 0,
+  }));
+  const maxPct = Math.max(...withPct.map((s) => s.pct));
+  const strongest = withPct
+    .filter((s) => Math.abs(s.pct - maxPct) < 0.05)
+    .map((s) => s.name)
+    .join(', ');
+
+  const topErrors = [...withPct]
+    .filter((s) => s.incorrect > 0)
+    .sort((a, b) => b.incorrect - a.incorrect)
+    .slice(0, 2);
+
+  const errorText =
+    topErrors.length > 0
+      ? `Prioritise addressing ${topErrors.map((e) => `${e.incorrect} errors in ${e.name}`).join(' and ')}, while maintaining performance in other subjects.`
+      : 'Excellent accuracy across all subjects.';
+
+  const schoolSuffix = schoolName ? ` (${schoolName})` : '';
+  return `${strongest} recorded your highest subject score percentage (${maxPct.toFixed(1)}%). ${errorText}${schoolSuffix}`;
+}
+
+function parseCsvLine(line: string): string[] {
+  const fields: string[] = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      fields.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  fields.push(current.trim());
+  return fields;
+}
+
+const CSV_SUBJECTS: Array<{
+  name: string;
+  marksCol: string;
+  maxMarks: number;
+  correctCol: string;
+  incorrectCol: string;
+  blankCol: string;
+}> = [
+  { name: 'Physics', marksCol: 'Physics /60', maxMarks: 60, correctCol: 'Physics correct', incorrectCol: 'Physics incorrect', blankCol: 'Physics blank' },
+  { name: 'Chemistry', marksCol: 'Chemistry /60', maxMarks: 60, correctCol: 'Chemistry correct', incorrectCol: 'Chemistry incorrect', blankCol: 'Chemistry blank' },
+  { name: 'Biology', marksCol: 'Biology /60', maxMarks: 60, correctCol: 'Biology correct', incorrectCol: 'Biology incorrect', blankCol: 'Biology blank' },
+  { name: 'Mathematics', marksCol: 'Maths /80', maxMarks: 80, correctCol: 'Maths correct', incorrectCol: 'Maths incorrect', blankCol: 'Maths blank' },
+  { name: 'English', marksCol: 'English /40', maxMarks: 40, correctCol: 'English correct', incorrectCol: 'English incorrect', blankCol: 'English blank' },
+  { name: 'SST', marksCol: 'SST /60', maxMarks: 60, correctCol: 'SST correct', incorrectCol: 'SST incorrect', blankCol: 'SST blank' },
+  { name: 'Mental Ability', marksCol: 'Mental Ability /40', maxMarks: 40, correctCol: 'Mental Ability correct', incorrectCol: 'Mental Ability incorrect', blankCol: 'Mental Ability blank' },
+];
+
+function parseShikrapurCsv(rawCsv: string): StudentScholarshipResult[] {
+  const lines = rawCsv.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return [];
+
+  const headers = parseCsvLine(lines[0]).map((h) => h.replace(/^\uFEFF/, '').trim());
+  const idx = new Map<string, number>();
+  headers.forEach((h, i) => idx.set(h, i));
+
+  const get = (cols: string[], key: string): string => {
+    const i = idx.get(key);
+    return i !== undefined && i < cols.length ? cols[i] : '';
+  };
+
+  const results: StudentScholarshipResult[] = [];
+
+  for (let r = 1; r < lines.length; r++) {
+    const cols = parseCsvLine(lines[r]);
+    const roll = get(cols, 'Seat number').trim();
+    const name = get(cols, 'Student name').trim();
+    if (!roll || !name) continue;
+
+    const group = get(cols, 'Ranking group').trim() || '10TH CBSE';
+    const mobile = normalizeMobile(get(cols, 'Mobile number'));
+    const mobiles = mobile ? [mobile] : [];
+    const schoolName = get(cols, 'School').trim();
+    const medium = get(cols, 'Medium').trim();
+
+    const subjects: SubjectResult[] = [];
+    for (const sub of CSV_SUBJECTS) {
+      if (!idx.has(sub.marksCol)) continue;
+      const marks = toNum(get(cols, sub.marksCol), 0);
+      const correct = toNum(get(cols, sub.correctCol), 0);
+      const incorrect = toNum(get(cols, sub.incorrectCol), 0);
+      const blank = toNum(get(cols, sub.blankCol), 0);
+      const totalQuestions = correct + incorrect + blank;
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+
+      subjects.push({
+        name: sub.name,
+        marks,
+        maxMarks: sub.maxMarks,
+        totalQuestions,
+        correct,
+        incorrect,
+        unclassified: blank,
+        accuracy,
+      });
+    }
+
+    const totalCorrect = toNum(get(cols, 'Total correct'), 0);
+    const totalIncorrect = toNum(get(cols, 'Total incorrect'), 0);
+    const totalBlank = toNum(get(cols, 'Total blank'), 0);
+    const totalQuestions = totalCorrect + totalIncorrect + totalBlank || 100;
+    const maxMarks = 400;
+    const totalScore = toNum(get(cols, 'Total /400'), 0);
+    const scorePct = maxMarks > 0 ? Number(((totalScore / maxMarks) * 100).toFixed(2)) : 0;
+    const attempted = totalCorrect + totalIncorrect;
+    const answerAccuracy = attempted > 0 ? Number(((totalCorrect / attempted) * 100).toFixed(1)) : 0;
+
+    const { classCategory, admissionBracket, batchGroup, cohortLabel } =
+      formatSheetBracket(group);
+
+    results.push({
+      roll_number: roll,
+      student_name: name,
+      mobiles,
+      class_category: classCategory,
+      admission_bracket: admissionBracket,
+      batch_group: medium || batchGroup,
+      rank: null, // Rank intentionally omitted for Shikrapur
+      total_score: totalScore,
+      max_marks: maxMarks,
+      score_percentage: scorePct,
+      answer_accuracy: answerAccuracy,
+      total_questions: totalQuestions,
+      total_correct: totalCorrect,
+      total_incorrect: totalIncorrect,
+      total_unclassified: totalBlank,
+      recorded_scholarship: 'Pending',
+      scholarship_subtext: 'To be confirmed during counselling',
+      scholarship_percentage: 0,
+      is_stage_2: true,
+      subjects,
+      cohort_label: cohortLabel,
+      parent_summary: buildParentSummary(subjects, schoolName),
+      exam_name: 'ETHEX 2026',
+      academic_year: '2027-2028',
+      campus: 'SHIKRAPUR',
+      counsellor: 'ANAND GANJLE SIR',
+      helpdesk: '7774079100',
+      centre_address: 'Hivare Pimple Road, Kalamkar Vasti, Shikrapur',
+      school_name: schoolName,
+    } as StudentScholarshipResult & { school_name?: string });
+  }
+
+  return results;
+}
+
+function extractSubjectsFromJson(row: RawShikrapurRow): SubjectResult[] {
   const subjects: SubjectResult[] = [];
   const keys = Object.keys(row);
 
@@ -107,39 +281,7 @@ function extractSubjects(row: RawShikrapurRow): SubjectResult[] {
   return subjects;
 }
 
-function buildParentSummary(
-  subjects: SubjectResult[],
-  schoolName: string
-): string {
-  if (subjects.length === 0) {
-    return 'Bring the marked answer sheet to a mentor session at EURO Campus Shikrapur for a detailed subject-wise review.';
-  }
-
-  const withPct = subjects.map((s) => ({
-    ...s,
-    pct: s.maxMarks > 0 ? (s.marks / s.maxMarks) * 100 : 0,
-  }));
-  const maxPct = Math.max(...withPct.map((s) => s.pct));
-  const strongest = withPct
-    .filter((s) => Math.abs(s.pct - maxPct) < 0.05)
-    .map((s) => s.name)
-    .join(', ');
-
-  const topErrors = [...withPct]
-    .filter((s) => s.incorrect > 0)
-    .sort((a, b) => b.incorrect - a.incorrect)
-    .slice(0, 2);
-
-  const errorText =
-    topErrors.length > 0
-      ? `Prioritise addressing ${topErrors.map((e) => `${e.incorrect} errors in ${e.name}`).join(' and ')}, while maintaining performance in other subjects.`
-      : 'Excellent accuracy across all subjects.';
-
-  const schoolSuffix = schoolName ? ` (${schoolName})` : '';
-  return `${strongest} recorded your highest subject score percentage (${maxPct.toFixed(1)}%). ${errorText}${schoolSuffix}`;
-}
-
-function mapShikrapurRow(
+function mapShikrapurJsonRow(
   row: RawShikrapurRow,
   sheetName: string
 ): StudentScholarshipResult | null {
@@ -150,7 +292,7 @@ function mapShikrapurRow(
   const mobile = normalizeMobile(row['Contact Number']);
   const mobiles = mobile ? [mobile] : [];
   const schoolName = String(row['SCHOOL NAME'] ?? '').trim();
-  const subjects = extractSubjects(row);
+  const subjects = extractSubjectsFromJson(row);
 
   const totalCorrect = toNum(row['Right'], subjects.reduce((a, s) => a + s.correct, 0));
   const totalIncorrect = toNum(row['Wrong'], subjects.reduce((a, s) => a + s.incorrect, 0));
@@ -162,7 +304,6 @@ function mapShikrapurRow(
   const maxMarks =
     subjects.reduce((a, s) => a + s.maxMarks, 0) || totalQuestions * 4;
   const totalScore = toNum(row['Score'], 0);
-  const rankVal = row['Rank'] !== null && row['Rank'] !== undefined ? toNum(row['Rank'], 0) : null;
 
   const scorePct = maxMarks > 0 ? Number(((totalScore / maxMarks) * 100).toFixed(2)) : 0;
   const attempted = totalCorrect + totalIncorrect;
@@ -178,7 +319,7 @@ function mapShikrapurRow(
     class_category: classCategory,
     admission_bracket: admissionBracket,
     batch_group: batchGroup,
-    rank: rankVal && rankVal > 0 ? rankVal : null,
+    rank: null, // Rank intentionally omitted for Shikrapur
     total_score: totalScore,
     max_marks: maxMarks,
     score_percentage: scorePct,
@@ -294,31 +435,37 @@ export function getShikrapurResults(): StudentScholarshipResult[] {
   if (cachedShikrapurResults) return cachedShikrapurResults;
 
   try {
-    const filePath = path.join(
-      process.cwd(),
-      'data',
-      'shikrapur_stage2_results_2026.json'
-    );
-    if (!fs.existsSync(filePath)) return [];
-
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    const workbook: RawShikrapurWorkbook = JSON.parse(raw);
-    const parsed: StudentScholarshipResult[] = [];
-
-    for (const [sheetName, rows] of Object.entries(workbook)) {
-      if (!Array.isArray(rows)) continue;
-      for (const row of rows) {
-        const mapped = mapShikrapurRow(row, sheetName);
-        if (mapped) parsed.push(mapped);
+    const csvPath = path.join(process.cwd(), 'data', 'shikrapur_stage2_results_2026.csv');
+    if (fs.existsSync(csvPath)) {
+      const rawCsv = fs.readFileSync(csvPath, 'utf-8');
+      const parsedCsv = parseShikrapurCsv(rawCsv);
+      if (parsedCsv.length > 0) {
+        cachedShikrapurResults = parsedCsv;
+        return parsedCsv;
       }
     }
 
-    cachedShikrapurResults = parsed;
-    return parsed;
+    const jsonPath = path.join(process.cwd(), 'data', 'shikrapur_stage2_results_2026.json');
+    if (fs.existsSync(jsonPath)) {
+      const raw = fs.readFileSync(jsonPath, 'utf-8');
+      const workbook: RawShikrapurWorkbook = JSON.parse(raw);
+      const parsed: StudentScholarshipResult[] = [];
+
+      for (const [sheetName, rows] of Object.entries(workbook)) {
+        if (!Array.isArray(rows)) continue;
+        for (const row of rows) {
+          const mapped = mapShikrapurJsonRow(row, sheetName);
+          if (mapped) parsed.push(mapped);
+        }
+      }
+
+      cachedShikrapurResults = parsed;
+      return parsed;
+    }
   } catch (err) {
     console.error('Error loading Shikrapur results:', err);
-    return [];
   }
+  return [];
 }
 
 export function lookupShikrapurByMobile(
