@@ -269,6 +269,11 @@ export default function StudentReportPage() {
             margin: 0 !important;
             padding: 0 !important;
             height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            overflow-x: visible !important;
+            overflow-y: visible !important;
+            display: block !important;
           }
           header,
           nav,
@@ -285,6 +290,10 @@ export default function StudentReportPage() {
             margin: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
+            min-height: 0 !important;
+            height: auto !important;
+            display: block !important;
+            overflow: visible !important;
           }
           .report-page-card {
             box-sizing: border-box !important;
@@ -299,11 +308,9 @@ export default function StudentReportPage() {
             border-radius: 0 !important;
             max-width: 100% !important;
             width: 100% !important;
-            min-height: 264mm !important;
+            min-height: 0 !important;
             height: auto !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
+            display: block !important;
             overflow: visible !important;
           }
           .report-page-card:last-child {
