@@ -258,7 +258,7 @@ export default function StudentReportPage() {
         @media print {
           @page {
             size: A4 portrait;
-            margin: 8mm 10mm;
+            margin: 6mm 8mm;
           }
           html,
           body {
@@ -268,6 +268,7 @@ export default function StudentReportPage() {
             print-color-adjust: exact !important;
             margin: 0 !important;
             padding: 0 !important;
+            height: auto !important;
           }
           header,
           nav,
@@ -286,21 +287,24 @@ export default function StudentReportPage() {
             max-width: 100% !important;
           }
           .report-page-card {
+            box-sizing: border-box !important;
             page-break-after: always !important;
             break-after: page !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
             margin: 0 !important;
-            padding: 2mm 0 4mm 0 !important;
+            padding: 0 !important;
             border: none !important;
             box-shadow: none !important;
             border-radius: 0 !important;
             max-width: 100% !important;
             width: 100% !important;
-            min-height: 277mm !important;
+            min-height: 264mm !important;
+            height: auto !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: space-between !important;
+            overflow: visible !important;
           }
           .report-page-card:last-child {
             page-break-after: auto !important;
