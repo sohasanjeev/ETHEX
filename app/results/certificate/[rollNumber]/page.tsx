@@ -98,6 +98,10 @@ export default function StudentCertificatePage() {
             print-color-adjust: exact !important;
             margin: 0 !important;
             padding: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            display: block !important;
           }
           header,
           nav,
@@ -105,13 +109,22 @@ export default function StudentCertificatePage() {
           .print-hidden {
             display: none !important;
           }
+          .cert-wrapper {
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+          }
           .cert-sheet {
             width: 100% !important;
-            max-width: 100% !important;
+            max-width: 289mm !important;
             box-shadow: none !important;
-            margin: 0 !important;
+            border-radius: 0 !important;
+            margin: 0 auto !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
           }
         }
       `}</style>
@@ -157,28 +170,48 @@ export default function StudentCertificatePage() {
       </div>
 
       {/* Exact Official Certificate Template with Dynamic Student Name & Certificate No. */}
-      <div className="max-w-[1040px] mx-auto">
-        <div className="cert-sheet relative w-full bg-white shadow-2xl overflow-hidden">
+      <div className="cert-wrapper max-w-[1040px] mx-auto">
+        <div
+          className="cert-sheet relative w-full bg-white shadow-2xl overflow-hidden"
+          style={{ containerType: 'inline-size' }}
+        >
           <img
             src="/branding/ethex_certificate_template.jpg"
             alt="ETHEX 2026 Certificate of Excellence"
+            loading="eager"
+            decoding="sync"
             className="w-full h-auto block select-none"
+            style={{ imageRendering: '-webkit-optimize-contrast' }}
           />
 
-          {/* Student Name positioned directly above the Awardee line */}
+          {/* Student Name positioned cleanly above the dark-blue Awardee line */}
           <div
-            className="absolute left-[16%] right-[16%] bottom-[47.8%] flex items-end justify-center text-center pointer-events-none"
+            className="absolute left-[15%] right-[15%] bottom-[50.4%] flex items-end justify-center text-center pointer-events-none"
           >
-            <span className="font-serif font-bold text-[#0B2249] uppercase tracking-wide text-[3.1vw] sm:text-[26px] md:text-[30px] leading-none truncate max-w-full px-2">
+            <span
+              className="font-bold text-[#0B2249] uppercase tracking-[0.04em] leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full px-2"
+              style={{
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontSize: 'clamp(12px, 3.0cqw, 33px)',
+                WebkitFontSmoothing: 'antialiased',
+              }}
+            >
               {student.student_name}
             </span>
           </div>
 
-          {/* Certificate Number positioned on the blank line inside the bottom gold badge */}
+          {/* Certificate Number aligned squarely above the blank line inside the bottom gold badge */}
           <div
-            className="absolute left-[54.8%] bottom-[7.3%] -translate-x-1/2 flex items-center justify-center pointer-events-none"
+            className="absolute left-[55.2%] bottom-[8.5%] -translate-x-1/2 flex items-end justify-center pointer-events-none"
           >
-            <span className="font-serif font-bold text-[#0B2249] text-[1.4vw] sm:text-[12px] md:text-[13px] tracking-wide leading-none whitespace-nowrap">
+            <span
+              className="font-bold text-[#0B2249] tracking-[0.03em] leading-none whitespace-nowrap"
+              style={{
+                fontFamily: 'Georgia, "Times New Roman", serif',
+                fontSize: 'clamp(6px, 1.32cqw, 15px)',
+                WebkitFontSmoothing: 'antialiased',
+              }}
+            >
               {student.roll_number}
             </span>
           </div>
