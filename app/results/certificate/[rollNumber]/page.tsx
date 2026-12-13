@@ -87,12 +87,12 @@ export default function StudentCertificatePage() {
   const displayCertNo = (student.roll_number || '').trim();
   const nameFontSize =
     displayName.length > 34
-      ? 19
+      ? 23
       : displayName.length > 28
-        ? 22
+        ? 27
         : displayName.length > 22
-          ? 25
-          : 28;
+          ? 31
+          : 36;
 
   return (
     <div className="min-h-screen bg-[#E5E9F0] py-5 sm:py-8 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900">
@@ -200,32 +200,50 @@ export default function StudentCertificatePage() {
               preserveAspectRatio="xMidYMid meet"
             />
 
-            {/* Student Name — Engraved Cinzel serif, centered vertically between heading and line */}
+            {/* Clean white background gap so the dark-blue line frames the student name cleanly */}
+            <rect
+              x="255"
+              y="335"
+              width="490"
+              height="44"
+              fill="#FFFFFF"
+            />
+
+            {/* Student Name — Exact reference style: bold navy serif centered between diamond lines */}
             <text
               x="500"
-              y="371"
+              y="369"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
-              fontFamily='"Cinzel", Georgia, "Times New Roman", serif'
+              fontFamily='Georgia, "Times New Roman", serif'
               fontWeight="700"
               fontSize={nameFontSize}
-              letterSpacing="1.8"
+              letterSpacing="1.0"
             >
               {displayName}
             </text>
 
-            {/* Certificate Number — Clean engraved Cinzel serif, alignment preserved */}
+            {/* Clean cream mask over the blank underline so Certificate No. prints seamlessly */}
+            <rect
+              x="501"
+              y="629"
+              width="106"
+              height="24"
+              fill="#FAF6E8"
+            />
+
+            {/* Certificate Number — Exact reference style, baseline-aligned with "Certificate No. :" */}
             <text
               x="554"
-              y="644"
+              y="646"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
-              fontFamily='"Cinzel", Georgia, "Times New Roman", serif'
-              fontWeight="600"
-              fontSize="13"
-              letterSpacing="0.8"
+              fontFamily='Georgia, "Times New Roman", serif'
+              fontWeight="700"
+              fontSize="15.5"
+              letterSpacing="0.5"
             >
               {displayCertNo}
             </text>
