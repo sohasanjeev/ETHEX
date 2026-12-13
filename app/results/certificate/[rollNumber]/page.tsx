@@ -191,9 +191,9 @@ export default function StudentCertificatePage() {
             role="img"
             aria-label={`ETHEX 2026 Certificate of Excellence for ${displayName}`}
           >
-            {/* Official Certificate Template (cache-busted v2) */}
+            {/* Official Certificate Template (cache-busted v3) */}
             <image
-              href="/branding/ethex_certificate_template_v2.jpg"
+              href="/branding/ethex_certificate_template_v3.jpg"
               x="0"
               y="0"
               width="1000"
