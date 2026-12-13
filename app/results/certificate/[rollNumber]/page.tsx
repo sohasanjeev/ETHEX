@@ -87,12 +87,12 @@ export default function StudentCertificatePage() {
   const displayCertNo = (student.roll_number || '').trim();
   const nameFontSize =
     displayName.length > 34
-      ? 20
+      ? 19
       : displayName.length > 28
-        ? 23
+        ? 22
         : displayName.length > 22
-          ? 27
-          : 30;
+          ? 25
+          : 28;
 
   return (
     <div className="min-h-screen bg-[#E5E9F0] py-5 sm:py-8 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900">
@@ -200,10 +200,10 @@ export default function StudentCertificatePage() {
               preserveAspectRatio="xMidYMid meet"
             />
 
-            {/* Student Name — Engraved Cinzel serif, positioned cleanly in the Awardee space */}
+            {/* Student Name — Engraved Cinzel serif, centered vertically between heading and line */}
             <text
               x="500"
-              y="362"
+              y="371"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
