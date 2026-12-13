@@ -87,12 +87,13 @@ export default function StudentCertificatePage() {
   const displayCertNo = (student.roll_number || '').trim();
   const nameFontSize =
     displayName.length > 34
-      ? 23
+      ? 19
       : displayName.length > 28
-        ? 27
+        ? 22
         : displayName.length > 22
-          ? 31
-          : 36;
+          ? 25
+          : 28;
+  const nameTextLength = displayName.length > 30 ? 620 : undefined;
 
   return (
     <div className="min-h-screen bg-[#E5E9F0] py-5 sm:py-8 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900">
@@ -200,19 +201,10 @@ export default function StudentCertificatePage() {
               preserveAspectRatio="xMidYMid meet"
             />
 
-            {/* Clean white background gap so the dark-blue line frames the student name cleanly */}
-            <rect
-              x="255"
-              y="335"
-              width="490"
-              height="44"
-              fill="#FFFFFF"
-            />
-
-            {/* Student Name — Exact reference style: bold navy serif centered between diamond lines */}
+            {/* Student Name — Cleanly below "This Certificate is Awarded to" and above the awardee line, zero masking of background text */}
             <text
               x="500"
-              y="369"
+              y="376"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
@@ -220,6 +212,8 @@ export default function StudentCertificatePage() {
               fontWeight="700"
               fontSize={nameFontSize}
               letterSpacing="1.0"
+              textLength={nameTextLength}
+              lengthAdjust={nameTextLength ? 'spacingAndGlyphs' : undefined}
             >
               {displayName}
             </text>
