@@ -83,6 +83,17 @@ export default function StudentCertificatePage() {
     );
   }
 
+  const displayName = (student.student_name || '').trim().toUpperCase();
+  const displayCertNo = (student.roll_number || '').trim();
+  const nameFontSize =
+    displayName.length > 34
+      ? 20
+      : displayName.length > 28
+        ? 23
+        : displayName.length > 22
+          ? 27
+          : 30;
+
   return (
     <div className="min-h-screen bg-[#E5E9F0] py-5 sm:py-8 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900">
       <style jsx global>{`
@@ -169,52 +180,55 @@ export default function StudentCertificatePage() {
         </div>
       </div>
 
-      {/* High-Resolution Official Certificate Template (PNG) with Exact Text Alignment */}
+      {/* Precision SVG Certificate Canvas — 100% Locked Alignment on Phone, Desktop & A4 Print */}
       <div className="cert-wrapper max-w-[1060px] mx-auto">
-        <div
-          className="cert-sheet relative w-full bg-white shadow-2xl overflow-hidden select-none"
-          style={{ containerType: 'inline-size' }}
-        >
-          <img
-            src="/branding/ethex_certificate_template.png"
-            alt="ETHEX 2026 Certificate of Excellence"
-            loading="eager"
-            decoding="sync"
-            className="w-full h-auto block select-none"
-            style={{ imageRendering: '-webkit-optimize-contrast' }}
-          />
-
-          {/* Student Name positioned cleanly above the horizontal dark-blue Awardee line */}
-          <div
-            className="absolute left-[16%] right-[16%] bottom-[49.7%] flex items-end justify-center text-center pointer-events-none"
+        <div className="cert-sheet w-full bg-white shadow-2xl overflow-hidden select-none">
+          <svg
+            viewBox="0 0 1000 707"
+            className="w-full h-auto block"
+            role="img"
+            aria-label={`ETHEX 2026 Certificate of Excellence for ${displayName}`}
           >
-            <span
-              className="font-bold text-[#0B2249] uppercase tracking-[0.05em] leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full px-2"
-              style={{
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                fontSize: 'clamp(11px, 2.85cqw, 31px)',
-                WebkitFontSmoothing: 'antialiased',
-              }}
-            >
-              {student.student_name}
-            </span>
-          </div>
+            {/* Official High-Resolution PNG Certificate Template */}
+            <image
+              href="/branding/ethex_certificate_template.png"
+              x="0"
+              y="0"
+              width="1000"
+              height="707"
+              preserveAspectRatio="xMidYMid meet"
+            />
 
-          {/* Certificate Number aligned squarely on top of the blank underline inside the gold badge */}
-          <div
-            className="absolute left-[50.2%] w-[10.3%] bottom-[8.3%] flex items-end justify-center pointer-events-none"
-          >
-            <span
-              className="font-bold text-[#0B2249] tracking-[0.02em] leading-none whitespace-nowrap"
-              style={{
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                fontSize: 'clamp(6px, 1.18cqw, 13px)',
-                WebkitFontSmoothing: 'antialiased',
-              }}
+            {/* Student Name — Alphabetic baseline locked directly above the awardee line (y=359) */}
+            <text
+              x="500"
+              y="351"
+              textAnchor="middle"
+              dominantBaseline="alphabetic"
+              fill="#0B2249"
+              fontFamily='Georgia, "Times New Roman", serif'
+              fontWeight="700"
+              fontSize={nameFontSize}
+              letterSpacing="1.2"
             >
-              {student.roll_number}
-            </span>
-          </div>
+              {displayName}
+            </text>
+
+            {/* Certificate Number — Alphabetic baseline locked directly above the gold underline (y=649) */}
+            <text
+              x="554"
+              y="644"
+              textAnchor="middle"
+              dominantBaseline="alphabetic"
+              fill="#0B2249"
+              fontFamily='Georgia, "Times New Roman", serif'
+              fontWeight="700"
+              fontSize="13.5"
+              letterSpacing="0.4"
+            >
+              {displayCertNo}
+            </text>
+          </svg>
         </div>
       </div>
     </div>
