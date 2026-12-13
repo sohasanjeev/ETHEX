@@ -97,6 +97,7 @@ export default function StudentCertificatePage() {
   return (
     <div className="min-h-screen bg-[#E5E9F0] py-5 sm:py-8 px-2 sm:px-4 print:p-0 print:m-0 print:bg-white font-sans text-slate-900">
       <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap');
         @media print {
           @page {
             size: A4 landscape;
@@ -189,9 +190,9 @@ export default function StudentCertificatePage() {
             role="img"
             aria-label={`ETHEX 2026 Certificate of Excellence for ${displayName}`}
           >
-            {/* Official High-Resolution PNG Certificate Template */}
+            {/* Official Certificate Template (cache-busted v2) */}
             <image
-              href="/branding/ethex_certificate_template.png"
+              href="/branding/ethex_certificate_template_v2.jpg"
               x="0"
               y="0"
               width="1000"
@@ -199,32 +200,32 @@ export default function StudentCertificatePage() {
               preserveAspectRatio="xMidYMid meet"
             />
 
-            {/* Student Name — Alphabetic baseline locked directly above the awardee line (y=359) */}
+            {/* Student Name — Engraved Cinzel serif, positioned cleanly in the Awardee space */}
             <text
               x="500"
-              y="351"
+              y="362"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
-              fontFamily='Georgia, "Times New Roman", serif'
+              fontFamily='"Cinzel", Georgia, "Times New Roman", serif'
               fontWeight="700"
               fontSize={nameFontSize}
-              letterSpacing="1.2"
+              letterSpacing="1.8"
             >
               {displayName}
             </text>
 
-            {/* Certificate Number — Alphabetic baseline locked directly above the gold underline (y=649) */}
+            {/* Certificate Number — Clean engraved Cinzel serif, alignment preserved */}
             <text
               x="554"
               y="644"
               textAnchor="middle"
               dominantBaseline="alphabetic"
               fill="#0B2249"
-              fontFamily='Georgia, "Times New Roman", serif'
-              fontWeight="700"
-              fontSize="13.5"
-              letterSpacing="0.4"
+              fontFamily='"Cinzel", Georgia, "Times New Roman", serif'
+              fontWeight="600"
+              fontSize="13"
+              letterSpacing="0.8"
             >
               {displayCertNo}
             </text>
