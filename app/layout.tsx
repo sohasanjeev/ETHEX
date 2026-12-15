@@ -72,6 +72,51 @@ var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.
 Aisensy.init('SIG-C2Zt1Uwgdq');`,
           }}
         />
+        {/* AiSensy WhatsApp Chat Widget */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+  var url = 'https://d2mpatx37cqexb.cloudfront.net/delightchat-whatsapp-widget/embeds/embed.min.js';
+  var s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.async = true;
+  s.src = url;
+  var options = {
+    enabled: true,
+    chatButtonSetting: {
+      backgroundColor: '#00e785',
+      ctaText: 'WhatsApp Us',
+      borderRadius: '25',
+      marginLeft: '0',
+      marginRight: '20',
+      marginBottom: '20',
+      ctaIconWATI: false,
+      position: 'right'
+    },
+    brandSetting: {
+      brandName: 'EURO JEE-NEET',
+      brandSubTitle: 'Typically replies within minutes',
+      brandImg: window.location.origin + '/branding/ethex_whatsapp_dp.jpg',
+      brandImgUrl: window.location.origin + '/branding/ethex_whatsapp_dp.jpg',
+      welcomeText: 'Hi there!\\nHow can we help you with ETHEX 2026?',
+      messageText: 'Hello! I need help regarding ETHEX 2026.',
+      backgroundColor: '#0a5f54',
+      ctaText: 'Start Chat',
+      borderRadius: '25',
+      autoShow: false,
+      phoneNumber: '919112223354'
+    }
+  };
+  s.onload = function() {
+    if (typeof window.CreateWhatsAppButtonAndWidget === 'function') {
+      window.CreateWhatsAppButtonAndWidget(options);
+    }
+  };
+  var x = document.getElementsByTagName('script')[0];
+  x.parentNode.insertBefore(s, x);
+})();`,
+          }}
+        />
       </head>
       <body className="antialiased min-h-screen flex flex-col font-sans text-slate-900 bg-slate-50 overflow-x-hidden w-full max-w-full">
         <AppWrapper>{children}</AppWrapper>
