@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import AnnouncementBar from './AnnouncementBar';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import WhatsAppWidget from './WhatsAppWidget';
 import { SiteSettings } from '@/lib/types';
 
 interface AppWrapperProps {
@@ -120,6 +121,10 @@ export const AppWrapper: React.FC<AppWrapperProps> = ({ children }) => {
         pcmcPhone={settings?.helpline_pcmc}
         shikrapurPhone={settings?.helpline_shikrapur}
         officialEmail={settings?.official_email}
+      />
+      <WhatsAppWidget
+        pcmcPhone={settings?.helpline_pcmc}
+        shikrapurPhone={settings?.helpline_shikrapur}
       />
     </div>
   );
