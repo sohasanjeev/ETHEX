@@ -1,5 +1,4 @@
-import fs from 'fs';
-import path from 'path';
+import rawScholarshipResults from '@/data/scholarship_results_2026.json';
 
 export interface SubjectResult {
   name: string;
@@ -159,12 +158,8 @@ function withBenchmarks(student: StudentScholarshipResult): StudentScholarshipRe
 export function getScholarshipResults(): StudentScholarshipResult[] {
   if (cachedResults) return cachedResults;
   try {
-    const filePath = path.join(process.cwd(), 'data', 'scholarship_results_2026.json');
-    if (fs.existsSync(filePath)) {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      cachedResults = JSON.parse(raw);
-      return cachedResults || [];
-    }
+    cachedResults = rawScholarshipResults as unknown as StudentScholarshipResult[];
+    return cachedResults || [];
   } catch (err) {
     console.error('Error loading scholarship results:', err);
   }

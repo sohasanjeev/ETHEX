@@ -1,5 +1,4 @@
-import fs from 'fs';
-import path from 'path';
+import { SHIKRAPUR_CSV_DATA } from '@/data/shikrapur_stage2_results_2026';
 import type {
   StudentScholarshipResult,
   SubjectBenchmark,
@@ -435,32 +434,10 @@ export function getShikrapurResults(): StudentScholarshipResult[] {
   if (cachedShikrapurResults) return cachedShikrapurResults;
 
   try {
-    const csvPath = path.join(process.cwd(), 'data', 'shikrapur_stage2_results_2026.csv');
-    if (fs.existsSync(csvPath)) {
-      const rawCsv = fs.readFileSync(csvPath, 'utf-8');
-      const parsedCsv = parseShikrapurCsv(rawCsv);
-      if (parsedCsv.length > 0) {
-        cachedShikrapurResults = parsedCsv;
-        return parsedCsv;
-      }
-    }
-
-    const jsonPath = path.join(process.cwd(), 'data', 'shikrapur_stage2_results_2026.json');
-    if (fs.existsSync(jsonPath)) {
-      const raw = fs.readFileSync(jsonPath, 'utf-8');
-      const workbook: RawShikrapurWorkbook = JSON.parse(raw);
-      const parsed: StudentScholarshipResult[] = [];
-
-      for (const [sheetName, rows] of Object.entries(workbook)) {
-        if (!Array.isArray(rows)) continue;
-        for (const row of rows) {
-          const mapped = mapShikrapurJsonRow(row, sheetName);
-          if (mapped) parsed.push(mapped);
-        }
-      }
-
-      cachedShikrapurResults = parsed;
-      return parsed;
+    const parsedCsv = parseShikrapurCsv(SHIKRAPUR_CSV_DATA);
+    if (parsedCsv.length > 0) {
+      cachedShikrapurResults = parsedCsv;
+      return parsedCsv;
     }
   } catch (err) {
     console.error('Error loading Shikrapur results:', err);
