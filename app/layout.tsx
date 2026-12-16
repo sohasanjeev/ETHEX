@@ -62,16 +62,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
-        {/* Website tracking */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
-!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
-var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
-}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
-Aisensy.init('SIG-C2Zt1Uwgdq');`,
-          }}
-        />
         {/* AiSensy WhatsApp Chat Widget */}
         <script
           dangerouslySetInnerHTML={{
@@ -81,40 +71,60 @@ Aisensy.init('SIG-C2Zt1Uwgdq');`,
   s.type = 'text/javascript';
   s.async = true;
   s.src = url;
-  var options = {
-    enabled: true,
-    chatButtonSetting: {
-      backgroundColor: '#00e785',
+  function initWidget() {
+    if (typeof window.CreateWhatsAppButtonAndWidget !== 'function') return;
+    var origin = window.location.origin || '';
+    var wa_btnSetting = {
+      btnColor: '#16BE45',
       ctaText: 'WhatsApp Us',
-      borderRadius: '25',
-      marginLeft: '0',
-      marginRight: '20',
-      marginBottom: '20',
-      ctaIconWATI: false,
-      position: 'right'
-    },
-    brandSetting: {
-      brandName: 'EURO JEE-NEET',
-      brandSubTitle: 'Typically replies within minutes',
-      brandImg: window.location.origin + '/branding/ethex_whatsapp_dp.jpg',
-      brandImgUrl: window.location.origin + '/branding/ethex_whatsapp_dp.jpg',
-      welcomeText: 'Hi there!\\nHow can we help you with ETHEX 2026?',
-      messageText: 'Hello! I need help regarding ETHEX 2026.',
-      backgroundColor: '#0a5f54',
+      cornerRadius: 40,
+      marginBottom: 20,
+      marginLeft: 20,
+      marginRight: 20,
+      btnPosition: 'right',
+      whatsAppNumber: '919112223354',
+      welcomeMessage: 'Hello! I need help regarding ETHEX 2026.',
+      zIndex: 999999,
+      btnColorScheme: 'light'
+    };
+    var wa_widgetSetting = {
+      title: 'EURO JEE-NEET',
+      subTitle: 'Typically replies within minutes',
+      headerBackgroundColor: '#075E54',
+      headerColorScheme: 'light',
+      greetingText: 'Hi there! How can we help you with ETHEX 2026?',
       ctaText: 'Start Chat',
-      borderRadius: '25',
-      autoShow: false,
-      phoneNumber: '919112223354'
-    }
-  };
+      btnColor: '#16BE45',
+      cornerRadius: 40,
+      welcomeMessage: 'Hello! I need help regarding ETHEX 2026.',
+      btnColorScheme: 'light',
+      brandImage: origin + '/branding/ethex_whatsapp_dp.jpg',
+      brandImgUrl: origin + '/branding/ethex_whatsapp_dp.jpg',
+      brandName: 'EURO JEE-NEET',
+      darkHeaderColorScheme: { title: '#333333', subTitle: '#4F4F4F' }
+    };
+    window.CreateWhatsAppButtonAndWidget(wa_btnSetting, wa_widgetSetting);
+  }
   s.onload = function() {
-    if (typeof window.CreateWhatsAppButtonAndWidget === 'function') {
-      window.CreateWhatsAppButtonAndWidget(options);
+    if (document.body) {
+      initWidget();
+    } else {
+      window.addEventListener('DOMContentLoaded', initWidget);
     }
   };
   var x = document.getElementsByTagName('script')[0];
   x.parentNode.insertBefore(s, x);
 })();`,
+          }}
+        />
+        {/* Website tracking */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
+!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
+var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
+}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
+Aisensy.init('SIG-C2Zt1Uwgdq');`,
           }}
         />
       </head>
